@@ -54,7 +54,10 @@ vim.keymap.set(
 )
 
 -- Completion
-require("mini.completion").setup()
+require("mini.completion").setup({
+  lsp_completion = { source_func = "omnifunc" },
+  fallback_action = "",
+})
 
 -- Git
 require("resolve").setup()
