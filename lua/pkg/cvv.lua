@@ -134,8 +134,14 @@ require("esqueleto").setup({
     },
   },
   advanced = {
-    ignored = {},
     ignore_os_files = true,
-    ignore_patterns = { "^/tmp", "Luapad.lua$", "Claudio", "^/var" },
+    ignored_templates = { "*.bak" },
+    ignored_patterns = {
+      "^/tmp",
+      "^/var",
+      "^/private/tmp",
+      "^/private/var",
+      vim.pesc(vim.g.denote.directory),
+    },
   },
 })
