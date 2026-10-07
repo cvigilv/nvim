@@ -342,4 +342,14 @@ require("img-clip").setup({
       },
     },
   },
+  languages = {
+    typst = {
+      template = [[
+    #figure(
+      image("$FILE_PATH"),
+      caption: [],
+    ) <F$CURSOR>
+        ]], ---@type string | fun(context: table): string
+    },
+  },
 })
