@@ -316,9 +316,16 @@ require("snacks").setup({
 -- Image insertion
 require("img-clip").setup({
   default = {
-    dir_path = "~/media/images/img-clip.nvim",
-    file_name = "%Y%m%d%H%M%S-" .. vim.fn.expand("%:t:r"),
-    use_absolute_path = true,
+    dir_path = function() return vim.uv.cwd() end,
+    file_name = function()
+      local title
+      vim.ui.input(
+        { prompt = "Image title: " },
+        function(input) title = require("denote.naming").as_component_string(input or "", "title") end
+      )
+      return "%Y%m%dT%H%M%S==media" .. title
+    end,
+    use_absolute_path = false,
     prompt_for_file_name = false,
   },
   dirs = {
