@@ -4,13 +4,22 @@
 
 -- Helpers
 local gh = function(x) return "https://github.com/" .. x end
-local cvv = function(x) return "file://" .. vim.fs.abspath(os.getenv("GITDIR") .. x) end
+
+-- Local plugins are loaded from their working trees in $GITDIR, not installed by vim.pack.
+local cvv = function(name)
+  local gitdir = os.getenv("GITDIR")
+  if not gitdir or gitdir == "" then error("[pack] GITDIR is not set; cannot load local plugins") end
+  local path = vim.fs.joinpath(vim.fs.abspath(gitdir), name)
+  if vim.fn.isdirectory(path) == 0 then error("[pack] Local plugin not found: " .. path) end
+  vim.opt.runtimepath:prepend(path)
+  local after = vim.fs.joinpath(path, "after")
+  if vim.fn.isdirectory(after) == 1 then vim.opt.runtimepath:append(after) end
+end
 
 -- Ensure packages are installed
 vim.pack.add({
   -- Libraries (libraries.lua)
   gh("kkharji/sqlite.lua"),
-  cvv("jason.nvim"),
   gh("rktjmp/lush.nvim"),
 
   -- Navigation (navigation.lua)
@@ -21,7 +30,6 @@ vim.pack.add({
   gh("nvim-lua/plenary.nvim"),
   gh("nvim-telescope/telescope.nvim"),
   gh("nvim-orgmode/telescope-orgmode.nvim"),
-  cvv("telescope-zotero.nvim"),
   gh("nvim-telescope/telescope-ui-select.nvim"),
   gh("yorickpeterse/nvim-jump"),
   gh("unblevable/quick-scope"),
@@ -37,14 +45,9 @@ vim.pack.add({
 
   -- PKM (pkm.lua)
   gh("nvim-orgmode/orgmode"),
-  cvv("denote.nvim"),
   gh("xav-ie/himalaya-nvim"),
   gh("HakonHarnes/img-clip.nvim"),
   gh("folke/snacks.nvim"),
-
-  -- Misc (misc.lua)
-  cvv("diferente.nvim"),
-  cvv("esqueleto.nvim"),
 
   -- Syntax (syntax.lua)
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
@@ -60,12 +63,20 @@ vim.pack.add({
   gh("stevearc/conform.nvim"),
   gh("spacedentist/resolve.nvim"),
   gh("jpalardy/vim-slime"),
-  cvv("slime-peek.nvim"),
 
   -- LLM (llm.lua)
   gh("github/copilot.vim"),
   gh("olimorris/codecompanion.nvim"),
 })
+
+-- Local plugins
+cvv("jason.nvim")
+cvv("telescope-zotero.nvim")
+cvv("denote.nvim")
+cvv("diferente.nvim")
+cvv("esqueleto.nvim")
+cvv("slime-peek.nvim")
+cvv("afuera.nvim")
 
 -- Add commands for vim.pack
 vim.api.nvim_create_user_command("Pack", function(opts)
