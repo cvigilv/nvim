@@ -1,37 +1,4 @@
 -- Picker
----@diagnostic disable-next-line: missing-fields
-require("zotero").setup({
-  zotero = "~/Zotero/zotero.sqlite",
-  better_bibtex_db_path = nil,
-  pdf_opener = "sioyek",
-  ft = {
-    org = {
-      insert_key_formatter = function(citekey) return "[cite:@" .. citekey .. "]" end,
-      locate_bib = function()
-        local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-        for _, line in ipairs(lines) do
-          local location = line:match("#%+BIBLIOGRAPHY:%s*(.+)")
-            or line:match("#%+bibliography:%s*(.+)")
-          if location then return location end
-        end
-        return vim.fn.fnamemodify(vim.fn.expand("%"), ":r") .. ".bib"
-      end,
-    },
-    typst = {
-      insert_key_formatter = function(citekey) return "@" .. citekey end,
-      locate_bib = function()
-        local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-        for _, line in ipairs(lines) do
-          local location = line:match("^#bibliography%((.+)%)")
-          if location then return location:sub(2, -2) end
-        end
-        return vim.fn.fnamemodify(vim.fn.expand("%"), ":r") .. ".bib"
-      end,
-    },
-  },
-})
-require("telescope").load_extension("denote")
-require("telescope").load_extension("zotero")
 local action_state = require("telescope.actions.state")
 local actions = require("telescope.actions")
 
@@ -131,10 +98,13 @@ require("telescope").setup({
   },
   extensions = {
     ["ui-select"] = { require("telescope.themes").get_ivy() },
-    zotero = { prompt_title = false, prompt_prefix = " Zotero >> ", previewer = false },
   },
 })
-require("telescope").load_extension("ui-select")
+-- Extensions load only after setup: Telescope passes `extensions` options to an
+-- extension's setup when it is first loaded.
+for _, ext in ipairs({ "ui-select", "denote", "zotero" }) do
+  require("telescope").load_extension(ext)
+end
 
 local telescope_builtin = require("telescope.builtin")
 vim.keymap.set(
@@ -185,110 +155,3 @@ vim.keymap.set(
   "<CMD>Telescope builtin<CR>",
   { silent = true, noremap = true, desc = "Pickers" }
 )
-vim.keymap.set(
-  "n",
-  ",fc",
-  "<CMD>Telescope zotero<CR>",
-  { silent = true, noremap = true, desc = "Citation" }
-)
-
--- Window management
-require("Navigator").setup({
-  auto_save = nil,
-  disable_on_zoom = true,
-  mux = "auto",
-})
-local swm = require("swm")
-
-vim.keymap.set(
-  { "n", "t" },
-  "<C-h>",
-  function() return swm.h() or require("Navigator").left() end,
-  { noremap = true, silent = true }
-)
-vim.keymap.set(
-  { "n", "t" },
-  "<C-j>",
-  function() return swm.j() or require("Navigator").up() end,
-  { noremap = true, silent = true }
-)
-vim.keymap.set(
-  { "n", "t" },
-  "<C-k>",
-  function() return swm.k() or require("Navigator").down() end,
-  { noremap = true, silent = true }
-)
-vim.keymap.set(
-  { "n", "t" },
-  "<C-l>",
-  function() return swm.l() or require("Navigator").right() end,
-  { noremap = true, silent = true }
-)
-
-vim.keymap.set(
-  "n",
-  ",zf",
-  "<CMD>Telescope denote search<CR>",
-  { silent = true, noremap = true, desc = "Denote search" }
-)
-
-vim.keymap.set(
-  "n",
-  ",zl",
-  "<CMD>Telescope denote insert_link<CR>",
-  { silent = true, noremap = true, desc = "Denote link" }
-)
-
--- Oil
-require("oil").setup({
-  view_options = { show_hidden = true },
-  columns = {
-    { "permissions", highlight = "Structure" },
-    { "size", highlight = "Number" },
-    { "mtime", highlight = "Comment" },
-    "icon",
-  },
-  default_file_explorer = true,
-  restore_win_options = true,
-  skip_confirm_for_simple_edits = false,
-  delete_to_trash = false,
-  prompt_save_on_select_new_entry = true,
-  keymaps = {
-    ["g?"] = "actions.show_help",
-    ["<CR>"] = "actions.select",
-    ["|"] = "actions.select_vsplit",
-    ["-"] = "actions.select_split",
-    ["<C-t>"] = "actions.select_tab",
-    ["<C-p>"] = "actions.preview",
-    ["<C-c>"] = "actions.close",
-    ["<C-r>"] = "actions.refresh",
-    ["."] = "actions.parent",
-    ["_"] = "actions.open_cwd",
-    ["`"] = "actions.cd",
-    ["g."] = "actions.toggle_hidden",
-    ["gx"] = "actions.open_external",
-  },
-  use_default_keymaps = false,
-})
-
--- Quickscope
-vim.g.qs_highlight_on_keys = { "f", "F", "t", "T" }
-vim.g.qs_buftype_blacklist = {
-  "terminal",
-  "nofile",
-  "NvimTree",
-  "packer",
-  "Starter",
-  "Telescope",
-  "telescope",
-}
-vim.g.qs_filetype_blacklist = { }
-vim.cmd([[
-highlight link QuickScopePrimary IncSearch
-highlight link QuickScopeSecondary Search
-augroup hl_QuickScope
-  " Plugins
-  autocmd ColorScheme * highlight link QuickScopePrimary IncSearch
-  autocmd ColorScheme * highlight link QuickScopeSecondary Search
-augroup END
-]])

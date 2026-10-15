@@ -6,21 +6,6 @@ local function hlgroup2org(hlgroup)
   return ":foreground " .. (hl.fg or normal.fg) .. " :background " .. (hl.bg or normal.bg)
 end
 
--- Denote
-vim.g.denote = {
-  filetype = "markdown-yaml",
-  directory = "/Users/carlos/the-system/The System/",
-  prompts = { "title", "signature", "keywords" },
-}
-
-vim.cmd([[
-hi! def link DenoteDate      Number
-hi! def link DenoteSignature Type
-hi! def link DenoteTitle     Title
-hi! def link DenoteKeywords  WarningMsg
-hi! def link DenoteExtension SpecialComment
-]])
-
 -- Orgmode
 require("orgmode").setup({
   hyperlinks = {
@@ -281,75 +266,5 @@ require("orgmode").setup({
         end
       end
     end,
-  },
-})
-
--- Email
----@diagnostic disable-next-line: missing-fields
-require("plugin.correo").setup({
-  -- Only genuine deviations from the defaults; everything else tracks the plugin
-  ui = {
-    mailbox = { threads = true }, -- default false
-    message = { open = "split" }, -- default "replace"
-  },
-  ---@diagnostic disable-next-line: missing-fields
-  keymaps = { copy = "gA" }, -- default "gc"; see |correo-keymaps|
-  -- logging = { ... },         -- see log.lua
-})
-
--- Image and equation previews
-require("snacks").setup({
-  image = {
-    enabled = true,
-    doc = {
-      enabled = true,
-      inline = true,
-      float = true,
-      conceal = false,
-      max_width = 80,
-      max_height = 40,
-    },
-    math = { enabled = true },
-  },
-})
-
--- Image insertion
-require("img-clip").setup({
-  default = {
-    dir_path = function() return vim.uv.cwd() end,
-    file_name = function()
-      local title
-      vim.ui.input(
-        { prompt = "Image title: " },
-        function(input) title = require("denote.naming").as_component_string(input or "", "title") end
-      )
-      return "%Y%m%dT%H%M%S==media" .. title
-    end,
-    use_absolute_path = false,
-    prompt_for_file_name = false,
-  },
-  dirs = {
-    [vim.g.denote.directory] = {
-      template = "![$CURSOR]($FILE_PATH)",
-      dir_path = vim.g.denote.directory,
-      file_name = vim.fn.expand("%:t:r") .. "-%Y%m%d%H%M%S",
-      use_absolute_path = false,
-      prompt_for_file_name = false,
-      drag_and_drop = {
-        insert_mode = true,
-        copy_images = true,
-        download_images = true,
-      },
-    },
-  },
-  languages = {
-    typst = {
-      template = [[
-    #figure(
-      image("$FILE_PATH"),
-      caption: [],
-    ) <F$CURSOR>
-        ]], ---@type string | fun(context: table): string
-    },
   },
 })

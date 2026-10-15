@@ -1,9 +1,3 @@
----@module "pkg.cvv"
----@author Carlos Vigil-Vásquez
----@license MIT 2026
-
-require("diferente").setup({})
-
 require("esqueleto").setup({
   autouse = false,
   directories = { vim.fn.stdpath("config") .. "/extras/skeletons/personal" },

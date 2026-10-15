@@ -1,0 +1,2 @@
+-- Git
+require("resolve").setup()

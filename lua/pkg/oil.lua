@@ -1,0 +1,31 @@
+-- Oil
+require("oil").setup({
+  view_options = { show_hidden = true },
+  columns = {
+    { "permissions", highlight = "Structure" },
+    { "size", highlight = "Number" },
+    { "mtime", highlight = "Comment" },
+    "icon",
+  },
+  default_file_explorer = true,
+  restore_win_options = true,
+  skip_confirm_for_simple_edits = false,
+  delete_to_trash = false,
+  prompt_save_on_select_new_entry = true,
+  keymaps = {
+    ["g?"] = "actions.show_help",
+    ["<CR>"] = "actions.select",
+    ["|"] = "actions.select_vsplit",
+    ["-"] = "actions.select_split",
+    ["<C-t>"] = "actions.select_tab",
+    ["<C-p>"] = "actions.preview",
+    ["<C-c>"] = "actions.close",
+    ["<C-r>"] = "actions.refresh",
+    ["."] = "actions.parent",
+    ["_"] = "actions.open_cwd",
+    ["`"] = "actions.cd",
+    ["g."] = "actions.toggle_hidden",
+    ["gx"] = "actions.open_external",
+  },
+  use_default_keymaps = false,
+})
