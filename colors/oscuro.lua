@@ -15,6 +15,7 @@ local theme = lush(function(injected_functions)
     Normal({ fg = "#c6d5cf", bg = "#091217" }),
     -- Normal                                  { fg="nvimlightgrey1", bg="#091217" },
     OutOfBounds({ bg = "#0f191f" }),
+    AfueraOOB({ OutOfBounds, fg = "nvimlightred" }),
     SpecialKey({ fg = "nvimdarkgrey4" }), -- SpecialKey     xxx guifg=NvimDarkGrey4
     TermCursor({ gui = "reverse" }), -- TermCursor     xxx cterm=reverse gui=reverse
     NonText({ fg = "nvimdarkgrey4" }), -- NonText        xxx guifg=NvimDarkGrey4
@@ -100,7 +101,7 @@ local theme = lush(function(injected_functions)
     TabLineFill({ bg = "black" }), -- TabLineSel     xxx gui=bold
     CursorColumn({ bg = "nvimdarkgrey3" }), -- CursorColumn   xxx guibg=NvimDarkGrey3
     CursorLine({ bg = "#101b22" }), -- CursorLine     xxx guibg=NvimDarkGrey3
-    ColorColumn({ bg = "nvimdarkgrey4" }), -- ColorColumn    xxx cterm=reverse guibg=NvimDarkGrey4
+    ColorColumn({ OutOfBounds }),
     QuickFixLine({ fg = "nvimlightcyan" }), -- QuickFixLine   xxx ctermfg=14 guifg=NvimLightCyan
     NormalFloat({ OutOfBounds }), -- NormalFloat    xxx guibg=NvimDarkGrey1
     FloatBorder({ NormalFloat }), -- FloatBorder    xxx links to NormalFloat

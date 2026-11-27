@@ -1,2 +1,1 @@
-require("afuera").setup({})
-
+require("afuera").setup({ oob_highlight = "AfueraOOB" })

@@ -21,6 +21,8 @@ local specs = lush.extends({ base }).with(function(injected_functions)
   return {
     Folded({}),
     OutOfBounds({ bg = base.Normal.bg.darken(3).desaturate(20) }),
+    AfueraOOB({ OutOfBounds, fg = base.Removed.fg }),
+    ColorColumn({ OutOfBounds }),
     MsgArea({ bg = bg }),
     ModeArea({ bg = bg }),
     TabLineFill({ bg = bg }),

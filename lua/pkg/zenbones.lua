@@ -34,6 +34,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
         function()
           return {
             OutOfBounds({ bg = base.NormalNC.bg }),
+            AfueraOOB({ OutOfBounds, fg = base.Removed.fg }),
+            ColorColumn({ OutOfBounds }),
             Folded({}),
             MsgArea({ bg = bg }),
             ModeArea({ bg = bg }),
