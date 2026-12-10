@@ -59,6 +59,7 @@ vim.pack.add({
   gh("echasnovski/mini.completion"),
   gh("folke/lazydev.nvim"),
   gh("danymat/neogen"),
+  gh("lewis6991/gitsigns.nvim"),
   gh("mfussenegger/nvim-lint"),
   gh("stevearc/conform.nvim"),
   gh("spacedentist/resolve.nvim"),
@@ -140,6 +141,7 @@ local configs = {
   "img-clip",
   -- Tooling
   "conform",
+  "gitsigns",
   "nvim-lint",
   "mini-completion",
   "resolve",

@@ -71,4 +71,28 @@ end
 ---@return string component Smart line numbering
 M.linenumber = function() return "%{v:relnum?v:relnum:v:lnum}" end
 
+---Text after the line number: a marker (fold indicator or diff sign) and the padding before
+---the buffer text. Shared with the gutter of gitsigns' removed virtual lines so both align.
+---@param mark string Single-cell marker
+---@return string suffix
+M.suffix = function(mark) return " " .. mark .. "  " end
+
+---Whether gitsigns highlights the line as added in an inline diff (unified view or
+---`preview_hunk_inline`)
+---@param lnum number Line number (1-based)
+---@return boolean added
+M.diff_added = function(lnum)
+  local marks = vim.api.nvim_buf_get_extmarks(
+    0,
+    -1,
+    { lnum - 1, 0 },
+    { lnum - 1, 0 },
+    { type = "highlight", details = true }
+  )
+  for _, mark in ipairs(marks) do
+    if mark[4].hl_group == "GitSignsAddPreview" then return true end
+  end
+  return false
+end
+
 return M

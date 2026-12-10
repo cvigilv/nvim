@@ -9,17 +9,17 @@ local ui = require("lib.statuscolumn.ui")
 
 _G.carlos.statuscolumn = function()
   local signs = h.get_signs()
+  -- Lines added in an inline diff: whole gutter in the diff color, absolute number and "+"
+  local added = vim.v.virtnum >= 0 and c.diff_added(vim.v.lnum)
   local components = {
+    added and ui.highlighter("GitSignsAddPreview") or "",
     " ",
     " ",
     c.other(signs, "GitSigns"),
     " ",
     ui.aligner(),
-    c.linenumber(),
-    " ",
-    c.fold(vim.v.lnum),
-    " ",
-    " ",
+    added and "%{v:lnum}" or c.linenumber(),
+    c.suffix(added and "+" or c.fold(vim.v.lnum)),
   }
 
   return table.concat(components, "")

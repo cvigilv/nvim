@@ -48,48 +48,6 @@ vim.keymap.set(
   { desc = "Format buffer" }
 )
 
--- gitsigns
-vim.keymap.set(
-  "n",
-  "<leader>ga",
-  function() require("gitsigns").stage_hunk() end,
-  { noremap = true, silent = true, desc = "Stage hunk" }
-)
-vim.keymap.set(
-  "v",
-  "<leader>ga",
-  function() require("gitsigns").stage_hunk({ vim.fn.line("v"), vim.fn.line(".") }) end,
-  { noremap = true, silent = true, desc = "Stage hunk" }
-)
-vim.keymap.set(
-  "n",
-  "<leader>gr",
-  function() require("gitsigns").stage_hunk() end,
-  { noremap = true, silent = true, desc = "Undo stage hunk" }
-)
-vim.keymap.set(
-  "v",
-  "<leader>gr",
-  function() require("gitsigns").stage_hunk({ vim.fn.line("v"), vim.fn.line(".") }) end,
-  { noremap = true, silent = true, desc = "Undo stage hunk" }
-)
-vim.keymap.set("n", "<leader>gd", function()
-  require("gitsigns").preview_hunk_inline()
-  require("gitsigns").toggle_linehl()
-end, { noremap = true, silent = true, desc = "Toggle diff" })
-vim.keymap.set(
-  "n",
-  "]g",
-  function() require("gitsigns").nav_hunk("next") end,
-  { noremap = true, silent = true, desc = "Go to next Git hunk" }
-)
-vim.keymap.set(
-  "n",
-  "[g",
-  function() require("gitsigns").nav_hunk("prev") end,
-  { noremap = true, silent = true, desc = "Go to previous Git hunk" }
-)
-
 -- orgmode
 -- TODO Add some way to get last entry of topic and link it here
 local function capture_to_denote()

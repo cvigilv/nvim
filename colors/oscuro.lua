@@ -78,6 +78,15 @@ local theme = lush(function(injected_functions)
     DiffDelete({ gui = "bold", fg = "nvimlightred" }), -- DiffDelete     xxx cterm=bold ctermfg=9 gui=bold guifg=NvimLightRed
     TelescopeResultsDiffDelete({ DiffDelete }), -- TelescopeResultsDiffDelete xxx links to DiffDelete
     DiffText({ fg = "nvimlightgrey1", bg = "nvimdarkcyan" }), -- DiffText       xxx ctermfg=0 ctermbg=14 guifg=NvimLightGrey1 guibg=NvimDarkCyan
+    -- Gitsigns unified diff, matching Claude Code's diff view with the "dark-daltonized" theme
+    -- in 256-color mode (xterm colors 17, 24 and 52). Background only, so syntax highlighting
+    -- stays visible. Changed words use a brighter tone than the line.
+    GitSignsAddPreview({ bg = "#00005f" }), -- added lines (color 17)
+    GitSignsAddInline({ bg = "#005f87" }), -- added words (color 24)
+    GitSignsChangeInline({ GitSignsAddInline }),
+    GitSignsDeleteVirtLn({ bg = "#5f0000" }), -- removed lines (color 52)
+    GitSignsDeleteVirtLnInLine({ bg = "#870000" }), -- removed words (color 88)
+    GitSignsDeleteInline({ GitSignsDeleteVirtLnInLine }),
     SignColumn({ fg = "nvimdarkgrey4" }), -- SignColumn     xxx guifg=NvimDarkGrey4
     CursorLineSign({ SignColumn }), -- CursorLineSign xxx links to SignColumn
     FoldColumn({ SignColumn }), -- FoldColumn     xxx links to SignColumn
